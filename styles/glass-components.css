@@ -136,64 +136,111 @@
     border-color: var(--accent-orange);
 }
 
-/* Professional Hero Card */
-.hero-card {
-    text-align: center;
-    padding: 4rem 3rem;
-    margin: 8rem auto 4rem;
-    max-width: 900px;
-    background: var(--background-card);
+/* Professional Hero Section */
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.hero-content {
+    text-align: left;
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 800;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 1.5rem;
     line-height: 1.2;
 }
 
 .hero-subtitle {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     color: var(--text-secondary);
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
     line-height: 1.6;
+    max-width: 600px;
 }
 
-.hero-metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
-.metric {
-    text-align: center;
-    padding: 1.5rem;
-    background: var(--background-card);
-    border-radius: 8px;
-    border: 1px solid var(--border-subtle);
+.cta-primary, .cta-secondary {
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
     transition: all 0.3s ease;
+    display: inline-block;
 }
 
-.metric:hover {
-    background: rgba(255, 87, 34, 0.1);
-    transform: scale(1.05);
-    border-color: var(--accent-orange);
+.cta-primary {
+    background: var(--primary-orange);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
 }
 
-.metric-value {
-    display: block;
-    font-size: 2.5rem;
-    font-weight: 800;
+.cta-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 87, 34, 0.4);
+}
+
+.cta-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-subtle);
+}
+
+.cta-secondary:hover {
+    border-color: var(--primary-orange);
     color: var(--primary-orange);
 }
 
-.metric-label {
+.hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stat-card {
+    background: var(--background-card);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-orange);
+    transform: translateX(-5px);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+    margin-bottom: 0.5rem;
+}
+
+.stat-text {
     display: block;
     font-size: 0.9rem;
     color: var(--text-secondary);
-    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 /* Agency Cards with Glass Magic */
@@ -390,6 +437,34 @@
 @media (max-width: 768px) {
     .header-container {
         padding: 1rem;
+    }
+    
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 4rem 2rem 2rem;
+        text-align: center;
+    }
+    
+    .hero-content {
+        text-align: center;
+    }
+    
+    .hero-stats {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .stat-card {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    .cta-primary, .cta-secondary {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0.5rem;
     }
     
     .nav-menu {
