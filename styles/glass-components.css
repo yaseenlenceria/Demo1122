@@ -243,12 +243,35 @@
     letter-spacing: 0.5px;
 }
 
-/* Agency Cards with Glass Magic */
+/* Professional Agency Cards */
 .agency-card {
     padding: 0;
     max-width: 350px;
     margin: 1.5rem;
     overflow: hidden;
+}
+
+/* Responsive Agencies Grid */
+.agencies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+    .agencies-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+    
+    .agency-card {
+        margin: 0;
+        max-width: 100%;
+    }
 }
 
 .agency-card .card-image {
