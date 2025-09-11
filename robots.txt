@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://outsourcesu.co.uk/sitemap.xml
+
+# Crawl-delay for better server performance
+Crawl-delay: 1
+
+# Block sensitive directories (if any exist later)
+Disallow: /admin/
+Disallow: /private/
