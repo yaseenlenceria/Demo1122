@@ -2,12 +2,6 @@
   # No build command needed for static site
   publish = "."
 
-# Redirects for SPA-like navigation
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 # Security headers
 [[headers]]
   for = "/*"
@@ -59,3 +53,9 @@
   to = "https://outsourcesu.co.uk/:splat"
   status = 301
   force = true
+
+# SPA-like navigation (keep this last)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
