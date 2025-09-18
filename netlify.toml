@@ -1,0 +1,61 @@
+[build]
+  # No build command needed for static site
+  publish = "."
+
+# Redirects for SPA-like navigation
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'"
+
+# Cache static assets
+[[headers]]
+  for = "/styles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/script.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Ensure proper MIME types
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Content-Type = "text/css"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Content-Type = "application/javascript"
+
+# Force HTTPS redirect
+[[redirects]]
+  from = "http://outsourcesu.co.uk/*"
+  to = "https://outsourcesu.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.outsourcesu.co.uk/*"
+  to = "https://outsourcesu.co.uk/:splat"
+  status = 301
+  force = true
+
+# Redirect www to non-www
+[[redirects]]
+  from = "https://www.outsourcesu.co.uk/*"
+  to = "https://outsourcesu.co.uk/:splat"
+  status = 301
+  force = true
